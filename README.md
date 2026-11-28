@@ -1,6 +1,6 @@
 # TidyFolder
 
-TidyFolder is a local Windows desktop and command-line tool that organizes files into category folders. It only moves files, protects existing names, previews changes, and records every successful move in a JSON undo log.
+TidyFolder includes a local Windows desktop and command-line tool, plus a browser-based edition in `public/`. The desktop app organizes files into category folders, previews changes, and records successful moves for undo.
 
 ## Features
 
@@ -18,6 +18,7 @@ TidyFolder is a local Windows desktop and command-line tool that organizes files
 - PDF and Excel (.xlsx) reports from the results toolbar
 - CLI safety limits for excluded folders/extensions and maximum files per run
 - Tkinter GUI and argparse CLI; runtime uses only the Python standard library
+- Browser edition that accesses a chosen local folder with explicit browser permission and keeps history in local IndexedDB
 
 ## Installation and use
 
@@ -26,6 +27,10 @@ Install Python 3.11 or newer. No runtime packages are required. From this direct
 ```powershell
 python main.py
 ```
+
+### Browser edition and Vercel
+
+The static browser edition is in `public/`, and `vercel.json` configures it as the deployment output. To deploy, import this GitHub repository into Vercel; no build command or server-side API is required. The app needs HTTPS and a browser with the File System Access API, such as current Chrome or Edge. Choose a folder in the browser and grant access before previewing or sorting. File contents stay on the device; history metadata and directory handles are saved in that browser's IndexedDB.
 
 ### Build the Windows executable
 

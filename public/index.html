@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff3f8">
+  <meta name="description" content="Organize files safely with TidyFolder. Preview every move and keep a clear undo history.">
+  <title>TidyFolder — Organize files safely</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="TidyFolder home"><span class="brand-icon">📁</span><span>TidyFolder</span></a>
+      <div class="side-illustration" aria-hidden="true">📂<span>♥</span></div>
+      <div class="side-title">TidyFolder</div>
+      <p class="side-subtitle">Organize files safely.</p>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="home"><span>⌂</span>Home</button>
+        <button class="nav-item" data-view="history"><span>◷</span>History</button>
+        <button class="nav-item" data-view="about"><span>ⓘ</span>About</button>
+      </nav>
+      <div class="side-note"><span>♡</span><p>Keep your files<br>organized!</p></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <h1>TidyFolder</h1>
+          <p>Organize files safely. Preview every move and<br class="wide-break"> keep a clear undo history.</p>
+        </div>
+        <div class="trust-badge"><span>✓</span> Smart · Safe · Simple</div>
+      </header>
+
+      <section id="home-view" class="view">
+        <section class="card folder-card">
+          <div class="section-title"><span class="section-icon">📁</span><h2>Folder to organize</h2></div>
+          <div class="folder-picker">
+            <div id="folder-name" class="folder-name">Choose a folder to get started</div>
+            <button id="choose-folder" class="button button-soft"><span>▱</span> Choose folder…</button>
+          </div>
+          <div class="options-row">
+            <label class="check-option"><input id="include-subfolders" type="checkbox"><span>Include subfolders</span></label>
+            <label class="check-option"><input id="sort-by-date" type="checkbox"><span>Sort by date</span></label>
+          </div>
+          <p id="browser-notice" class="notice" hidden></p>
+        </section>
+
+        <section class="action-row" aria-label="File actions">
+          <button id="preview" class="button button-purple" disabled><span>◉</span> Preview</button>
+          <button id="sort-now" class="button button-pink" disabled><span>▶</span> Sort now</button>
+          <button id="undo-last" class="button button-pale" disabled><span>↶</span> Undo last sort</button>
+        </section>
+
+        <section class="card results-card">
+          <div class="results-head">
+            <div><h2>Results</h2><p id="result-summary">Choose a folder and preview its files.</p></div>
+            <div class="result-tools">
+              <input id="search" type="search" placeholder="Search files…" aria-label="Search files" disabled>
+              <select id="category-filter" aria-label="Filter by category" disabled><option value="">All categories</option></select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Category</th><th>File name</th><th>Destination</th><th>Type</th><th>Size</th><th>Status</th></tr></thead>
+              <tbody id="results-body"><tr class="empty-row"><td colspan="6">Your preview will appear here.</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+        <div id="status" class="status-line" role="status" aria-live="polite">Ready</div>
+      </section>
+
+      <section id="history-view" class="view" hidden>
+        <section class="card history-card">
+          <div class="history-heading">
+            <div><h2>Sort history</h2><p>Select a run, then choose files to undo only those files.</p></div>
+            <button id="undo-history" class="button button-pink" disabled>Undo selected</button>
+          </div>
+          <div class="history-layout">
+            <div class="history-runs">
+              <h3>Sort runs</h3>
+              <div class="table-wrap compact-table">
+                <table><thead><tr><th>Date</th><th>Files</th><th>Status</th></tr></thead><tbody id="history-runs-body"><tr><td colspan="3" class="muted">Choose a folder to load history.</td></tr></tbody></table>
+              </div>
+            </div>
+            <div class="history-details">
+              <h3>Files in selected run</h3>
+              <div class="table-wrap compact-table">
+                <table><thead><tr><th>Select</th><th>Original file</th><th>Sorted location</th><th>Status</th></tr></thead><tbody id="history-files-body"><tr><td colspan="4" class="muted">Select a run to review its files.</td></tr></tbody></table>
+              </div>
+            </div>
+          </div>
+          <p class="history-help">If no individual files are checked, Undo selected restores all remaining files in the selected run.</p>
+        </section>
+      </section>
+
+      <section id="about-view" class="view" hidden>
+        <section class="card about-card">
+          <h2>About TidyFolder</h2>
+          <p>TidyFolder sorts files into useful categories, previews changes, and keeps undo history on this device.</p>
+          <p>This web edition never uploads file contents. Your browser grants access only to the folder you select. Sorting requires a secure browser and your permission.</p>
+          <p class="muted">For full local folder access, use the latest Chrome or Edge. Other browsers may not support folder organization.</p>
+        </section>
+      </section>
+      <footer>Files stay on your device · Changes require your approval</footer>
+    </main>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
