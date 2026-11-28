@@ -490,7 +490,8 @@ async function chooseFolder() {
     return;
   }
   try {
-    rootHandle = await window.showDirectoryPicker({ mode: "readwrite" });
+    // Start in a regular user folder rather than a drive root or protected OS path.
+    rootHandle = await window.showDirectoryPicker({ mode: "readwrite", startIn: "downloads" });
     activeProfile = await findOrCreateProfile(rootHandle);
     elements.folderName.textContent = rootHandle.name;
     elements.notice.hidden = true;
@@ -503,7 +504,14 @@ async function chooseFolder() {
     renderHistory();
     setBusy(false, `Connected to “${rootHandle.name}”. Files are handled locally in your browser.`);
   } catch (error) {
-    if (error.name !== "AbortError") setStatus(`Could not open that folder: ${error.message}`, "error");
+    if (error.name !== "AbortError") {
+      const message = error.name === "SecurityError" || error.name === "NotAllowedError"
+        ? "Your browser blocked that protected folder. Choose a regular folder such as Downloads, Documents, or Pictures."
+        : `Could not open that folder: ${error.message}`;
+      elements.notice.hidden = false;
+      elements.notice.textContent = message;
+      setStatus(message, "error");
+    }
   }
 }
 
